@@ -1,0 +1,16 @@
+{
+    "name": "owce",
+    "description": "Bloczki do mini-gry Strzyżenie Owiec",
+    "dependencies": {
+        "core": "*",
+        "builder": "*"
+    },
+    "files": [
+        "README.md",
+        "custom.ts"
+    ],
+    "supportedTargets": [
+        "minecraft"
+    ],
+    "version": "0.0.1"
+}
