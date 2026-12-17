@@ -64,17 +64,18 @@ namespace owce {
     function sprawdz(k: number) {
         if (k == KolorOwcy.Czarna) {
             const flaga = p(0, -3, 0)
-            mobs.execute(ja(), flaga, "execute if entity @s[hasitem={item=black_wool}] run setblock ~ ~ ~ gold_block")
+            mobs.execute(ja(), flaga, "execute if entity @a[hasitem={item=black_wool}] run setblock ~ ~ ~ gold_block")
             if (blocks.testForBlock(GOLD_BLOCK, flaga)) {
                 blocks.place(AIR, flaga)
                 player.execute("particle minecraft:huge_explosion_emitter ~ ~1 ~")
                 player.execute("playsound random.explode @a ~ ~ ~")
-                player.execute("clear @s black_wool")
+                player.execute("clear @a black_wool")
                 if (gdyBum) gdyBum()
             }
         } else if (punkty[k] > 0) {
-            player.execute("execute if entity @s[hasitem={item=" + WELNA[k] + "}] run scoreboard players add @s punkty " + punkty[k])
-            player.execute("clear @s " + WELNA[k] + " -1 1")
+            // komendy z MakeCode nie mają wykonawcy w execute, więc gracza wskazuje "as @a[...]", nie samo @s
+            player.execute("execute as @a[hasitem={item=" + WELNA[k] + "}] run scoreboard players add @s punkty " + punkty[k])
+            player.execute("clear @a " + WELNA[k] + " -1 1")
         }
     }
 
@@ -250,7 +251,7 @@ namespace owce {
         if (brakZagrody()) return false
         const flaga = p(0, -3, 0)
         blocks.place(AIR, flaga)
-        mobs.execute(ja(), flaga, "execute if entity @s[scores={punkty=" + ile + "..}] run setblock ~ ~ ~ gold_block")
+        mobs.execute(ja(), flaga, "execute if entity @p[scores={punkty=" + ile + "..}] run setblock ~ ~ ~ gold_block")
         const jest = blocks.testForBlock(GOLD_BLOCK, flaga)
         blocks.place(AIR, flaga)
         return jest
