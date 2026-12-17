@@ -6,9 +6,18 @@
         "builder": "*"
     },
     "files": [
+        "main.blocks",
+        "main.ts",
         "README.md",
         "custom.ts"
     ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "target": "2.2.14",
+        "targetId": "minecraft"
+    },
     "supportedTargets": [
         "minecraft"
     ],
